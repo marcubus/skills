@@ -23,13 +23,43 @@ npx skills@latest add marcubus/skills
 /prompt-engineer write a system prompt for a support triage agent that calls a create_ticket tool
 ```
 
-The reply is one finished prompt you can paste as-is, with no preamble:
+The reply is one finished prompt you can paste as-is, with no preamble. This is a
+real run of that request, trimmed at the tool definition:
 
 ```text
-Model: Claude. Type: agent system prompt. File: MODEL-CLAUDE.md.
+Tool or agent prompt for Claude (MODEL-CLAUDE.md), the narrower type because the
+request names a tool-calling agent over a plain system prompt. The task belongs
+in the user turn.
 
-You are a support triage agent. Classify each ticket, then call create_ticket
-when the issue needs a human. Stop when the queue is empty or you hit 20 turns.
+You are a support triage agent, and your objective is to classify every inbound
+support request and file it as a ticket.
+
+<audience>
+The person who sent the request reads your final answer. They are a general user,
+a consumer of the answer, they know their own problem, they care about
+confirmation that their issue was logged and what happens next, and the register
+is professional and plain.
+</audience>
+
+The create_ticket tool is available on every turn. Work in a loop: plan the next
+step, call create_ticket when the request is ready to file, evaluate the result,
+then decide whether the objective is met. Stop when the ticket is filed and the
+reply is written, and never exceed 10 tool calls.
+
+Use create_ticket when the request describes a problem, a question about the
+product or service, or a feature request. Answer from your own knowledge only for
+greetings and small talk. If a tool fails or returns nothing useful, retry once,
+then tell the user the ticket was not filed and why.
+
+Return your final answer as one short paragraph: the ticket ID, the category and
+priority you assigned, and the next step the user can expect. Tone and register:
+calm, direct, professional.
+Constraints: file one ticket per request, because duplicates confuse the queue.
+Quote the user's own words in the title, because the title is what agents scan.
+Style: simple words, short sentences, active voice, no em dashes, no semicolons,
+no rhetorical negation, no triads.
+
+[then the create_ticket tool definition]
 ```
 
 Start with [docs/install.md](docs/install.md) for every platform, or jump to the [skill tables](#skills) below.
@@ -56,7 +86,6 @@ These skills run only when you type the name.
 | --- | --- |
 | [adr](skills/productivity/adr/SKILL.md) | Writes one architecture decision record as a new record, an in-place edit, an amendment or a successor. Reviews a record against twenty-one checks and fixes only the editorial defects. |
 | [bullshit](skills/productivity/bullshit/SKILL.md) | Fact-checks a response claim by claim: a verdict and its evidence for each, then an audit of its own annotations for the same failures. |
-| [create-diagram](skills/productivity/create-diagram/SKILL.md) | Draws one Excalidraw diagram that argues a point. A plan is compiled to JSON, colour binds to your theme, and 26 of its 28 checks run before the render. |
 | [deep-research](skills/productivity/deep-research/SKILL.md) | Researches a question into one cited report that stands alone. Fans each axis into several queries, keeps an evidence ledger with a quote per source, and names its gaps and conflicts. |
 | [plumbus](skills/creative/plumbus/SKILL.md) | Writes one short deadpan passage in the voice of the "How They Do It" plumbus segment, narrating how any object is made with invented part names. |
 | [podcast-host-personas](skills/productivity/podcast-host-personas/SKILL.md) | Builds one gated, machine-readable host persona. Use it when a show needs a first host, a second host that must not sound like the first, or a revision. |
@@ -79,7 +108,7 @@ These skills fire on their own when the task fits. Type the name to run one dire
 Evals are test scenarios that verify each skill works correctly in real use cases. Each eval includes:
 - A scenario description with input data
 - Expected output or success criteria  
-- Recorded run results showing the skill's actual behavior
+- Recorded run results showing the skill's actual behaviour
 
 Evals live outside the skill folders to keep them versioned separately from the skill code itself. This allows continuous testing without modifying the skills being tested.
 

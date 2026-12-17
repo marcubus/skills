@@ -8,7 +8,6 @@ Reachable only when you type them.
 
 - **[adr](./adr/SKILL.md)**: Writes one architecture decision record as a new record, an in-place edit, an amendment or a successor, and reviews a record against twenty-one checks.
 - **[bullshit](./bullshit/SKILL.md)**: Fact-checks a response claim by claim: a verdict and its evidence for each, then an audit of its own annotations for the same failures.
-- **[create-diagram](./create-diagram/SKILL.md)**: Draws one Excalidraw diagram that argues a point, with a compiled plan, a theme-bound palette, and exact geometry checks before the render.
 - **[deep-research](./deep-research/SKILL.md)**: Researches a question into one cited report that stands alone, with an evidence ledger, named gaps, and named conflicts.
 - **[podcast-host-personas](./podcast-host-personas/SKILL.md)**: Builds one gated, machine-readable host persona for a show.
 - **[podcast-script](./podcast-script/SKILL.md)**: Turns a report or raw notes into a podcast script and the plain text a text-to-speech model reads.

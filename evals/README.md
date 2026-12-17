@@ -3,7 +3,7 @@
 Evals are test scenarios that verify each skill works correctly in real use cases. Each eval includes:
 - A scenario description with input data
 - Expected output or success criteria  
-- Recorded run results showing the skill's actual behavior
+- Recorded run results showing the skill's actual behaviour
 
 ## Structure
 
@@ -34,6 +34,6 @@ To add an eval for a skill:
 
 ## Running Evals
 
-Evals are run manually or as part of a custom CI pipeline. They're not automatically executed by the main check script, but they provide valuable test coverage for skill behavior.
+Evals are run manually or as part of a custom CI pipeline. They're not automatically executed by the main check script, but they provide valuable test coverage for skill behaviour.
 
 See individual skill eval directories for specific scenarios and how to extend them.

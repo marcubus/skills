@@ -14,7 +14,7 @@ check: ## Run the repository checks (frontmatter, manifests, links, version, sec
 	bash -n scripts/install.sh
 
 spell: ## Run the spell check (codespell) over docs and skills
-	$(PYTHON) -m codespell_lib --skip="evals,.git,*.png,*.excalidraw" -I .codespellignore .
+	$(PYTHON) -m codespell_lib --skip="evals,.git,*.png,*.excalidraw" -I .codespellignore -D scripts/en-au.dict .
 
 hooks: ## Install the pre-push hook that runs check and spell
 	chmod +x scripts/pre-push
