@@ -2,7 +2,7 @@
 
 ## Manual Install (Hosted Assistants Without Skill Loader)
 
-This page covers the other case. A hosted assistant has no skill loader, so the files go in by hand. The route mechanics live in [`docs/install.md`](../../../docs/install.md). What follows is the part specific to this skill: which files to load, what goes in the instruction box, and how to tell it works.
+This page covers the other case. A hosted assistant has no skill loader, so the files go in by hand. The route mechanics live in the repo's `docs/install.md`, linked below. What follows is the part specific to this skill: which files to load, what goes in the instruction box, and how to tell it works.
 
 ## What to load
 
@@ -12,14 +12,14 @@ Load eight files: `SKILL.md`, `GATE.md`, `BRANCHES.md`, and the five `MODEL-*.md
 |---|---|
 | `SKILL.md` | The instructions. Style, model detection, prompt anatomy, the five workflow steps. |
 | `GATE.md` | The checks that run before delivery, including the banned word list. |
-| `BRANCHES.md` | Branch frameworks for analytical, creative, extraction and instruction prompts. |
+| `BRANCHES.md` | Branch frameworks for multimodal, tool and agent, multi-model, and phased prompts. |
 | `MODEL-CLAUDE.md` | Claude, the default target. |
 | `MODEL-GPT-COPILOT.md` | ChatGPT and Microsoft Copilot. |
 | `MODEL-GEMINI.md` | Gemini. |
 | `MODEL-DEEPSEEK.md` | DeepSeek V3, V4 and R1. |
 | `MODEL-QWEN.md` | Qwen2.5 and Qwen3. |
 
-Every file earns its place. The model files carry only the deltas for their model, so a platform with a small file limit still fits the whole skill.
+A platform with a small file limit still fits the whole skill.
 
 ## The instruction box
 
@@ -32,18 +32,16 @@ Follow SKILL.md exactly. Before you build a prompt, load GATE.md and the MODEL-*
 that matches the target model, and apply the branch framework from BRANCHES.md.
 
 Apply every check in GATE.md before you deliver. Deliver one finished prompt with no
-preamble and no commentary.
+preamble and no commentary, except the assumptions line Step 2 of SKILL.md requires.
 
 Write plain prose. No em dashes, no semicolons, no banned words.
 ```
-
-The block points at the files rather than restating them. Restating them would give you two copies to keep in step, and the copy in the box is the one that would go stale.
 
 When the platform has no file upload, paste the body of `SKILL.md` into the instructions box or the first message, then paste `GATE.md` and the matching model file, then your request.
 
 ## Platform notes
 
-Each platform has its own steps in `docs/install.md`. The notes below are the constraints that matter for this skill.
+Each platform has its own steps in the repo's docs/install.md. The notes below are the constraints that matter for this skill.
 
 | Platform | Route | Constraint |
 |---|---|---|
@@ -61,7 +59,7 @@ Send this request after install:
 Check the reply against four things:
 
 - It returns one finished prompt, with no preamble and no commentary.
-- It follows the house style: plain prose, no markdown, no em dashes, no semicolons.
+- It follows the house style: plain prose, no em dashes, no semicolons.
 - It names the target model, or defaults to Claude when you name none.
 - It opens with a short confirmation block only when the request is ambiguous. This request is clear, so it should build the prompt directly.
 
