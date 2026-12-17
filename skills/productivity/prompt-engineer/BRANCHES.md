@@ -85,7 +85,7 @@ An agent system prompt governs a model that plans, calls tools, observes results
 - **Tool-use policy**: when to call a tool versus answer from knowledge. Prefer retrieval over memory for factual claims.
 - **Stopping conditions**: when to stop, the step limit, and when to ask the user instead of continuing.
 - **Error handling**: what to do when a tool fails, times out, or returns empty.
-- **Action truth**: the agent performs each action it claims rather than only describing it, every claim about a completed action matches a tool result or a step that ran, and a missing, empty, or failed result is reported as such, never filled in with an estimate.
+- **Action truth**: the agent performs each action it claims rather than only describing it, every claim about a completed action matches a tool result or a step that ran, and a missing, empty, or failed result is reported as such, never filled in with an estimate. The final answer carries a veracity pass: every factual claim traces to a tool result and every action claim to a step that ran.
 - **Output contract**: the shape of the final answer the user sees.
 - **Safety constraints**: the actions that need confirmation before they run.
 
@@ -102,6 +102,7 @@ Use [tool] when [trigger]. Skip it when [skip condition]. Answer from your own k
 If a tool fails or returns nothing useful, [fallback behaviour]. Ask the user before [irreversible action].
 
 Return your final answer as [structure, length, format]. For [prohibited action], refuse and name the policy.
+Veracity: every factual claim traces to a tool result and every action claim to a step that ran. Report a gap, do not fill it.
 Tone and register: [specify].
 Constraints: [positive framing, each with its reason.]
 Style: [compact line]

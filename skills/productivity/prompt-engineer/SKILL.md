@@ -131,7 +131,7 @@ An automated run has no user to answer, such as a script, a cron job, or a subag
 
 ### Step 3: Build the prompt
 
-Pick the template for the type. One-shot and system prompts use the templates below. An agent prompt uses Agent system prompts in `BRANCHES.md`, and a tool definition follows Tool definitions there. A user turn follows the one-shot template with the role left in the system prompt. Fill every slot, including the compact style line. Apply the matching model file for placement, syntax, and model-specific behaviour. Apply the techniques the intent classes list. Add the modifiers the request needs, and add any anatomy element the template omits. Add the banned-list line when the user asks for exact style fidelity. When the task depends on external data, add a grounding constraint: name the source, require every figure to come from it, and forbid invented precision. The self-check then traces each figure back to that source, so the prompt cannot pass with a number it never fetched. When the model acts, such as by calling a tool or reading a file, add an action-truth constraint: the model performs each action it claims rather than only describing it, every claim about a completed action matches a step that ran or a tool result that came back, and a missing, empty, or failed result is reported as such, never filled in with an estimate. The self-check then matches every action claim in the output to a step that ran, so the prompt cannot pass on a claim the model never performed. Keep the prompt as long as its content earns: a simple task gets a short prompt, a complex one gets structure. Build the tool definition when the prompt names a tool the user has not defined. Order the reply line, the prompt, the tool definition, then any setting the target needs outside the prompt, such as a sampling value or a thinking switch.
+Pick the template for the type. One-shot and system prompts use the templates below. An agent prompt uses Agent system prompts in `BRANCHES.md`, and a tool definition follows Tool definitions there. A user turn follows the one-shot template with the role left in the system prompt. Fill every slot, including the compact style line. Apply the matching model file for placement, syntax, and model-specific behaviour. Apply the techniques the intent classes list. Add the modifiers the request needs, and add any anatomy element the template omits. Add the banned-list line when the user asks for exact style fidelity. When the task depends on external data, add a grounding constraint: name the source, require every figure to come from it, and forbid invented precision. The self-check then traces each figure back to that source, so the prompt cannot pass with a number it never fetched. When the model acts, such as by calling a tool or reading a file, add an action-truth constraint: the model performs each action it claims rather than only describing it, every claim about a completed action matches a step that ran or a tool result that came back, and a missing, empty, or failed result is reported as such, never filled in with an estimate. The self-check then matches every action claim in the output to a step that ran, so the prompt cannot pass on a claim the model never performed. Add the veracity line when the prompt makes factual claims or the model acts, so the check sits inside the prompt and the target model runs it before submitting. Keep the prompt as long as its content earns: a simple task gets a short prompt, a complex one gets structure. Build the tool definition when the prompt names a tool the user has not defined. Order the reply line, the prompt, the tool definition, then any setting the target needs outside the prompt, such as a sampling value or a thinking switch.
 
 Done when every slot is filled, every element you selected appears in the prompt, and each selected modifier's framework is applied.
 
@@ -227,7 +227,7 @@ What does this audience already know about the topic? What must be explained? Wh
 
 ## Prompt anatomy
 
-A complete prompt may contain up to eleven elements. Select the elements that add value for the intent type and audience. An element that adds length without adding precision stays out.
+A complete prompt may contain up to twelve elements. Select the elements that add value for the intent type and audience. An element that adds length without adding precision stays out.
 
 **Element 1: Role / Persona block**
 Establishes who the model is in this context. Use "You are..." framing. Be specific about expertise, perspective, and purpose. Required for most tasks. Skip only for the simplest extraction tasks.
@@ -262,6 +262,9 @@ The language the response must be written in. Default to the language of the req
 **Element 11: Style constraints**
 The writing rules the target model must follow. The `Style:` line carries them into every prose prompt. A tool definition carries none.
 
+**Element 12: Veracity check**
+A statement the model runs before submitting: every factual claim traces to a named source or tool result, every action claim matches a step that ran, and a missing, empty, or failed result is reported rather than filled with an estimate. Carry it in every prompt that makes factual claims or acts. A tool definition carries none.
+
 ### One-shot template
 
 ```
@@ -283,6 +286,7 @@ Constraints: [positive framing, each with its reason.]
 
 Respond in [language]. Begin directly with the output.
 Before submitting, verify: [self-check criteria].
+Veracity: every factual claim traces to a named source or tool result, every action claim matches a step that ran, and a gap is reported, not filled.
 ```
 
 ### System prompt template
@@ -296,6 +300,7 @@ Standing rules: [policy, constraints, refusals].
 Output format: [shape of every answer].
 Tone and register: [specify].
 Style: [compact line]
+Veracity: every factual claim traces to a named source or tool result, every action claim matches a step that ran, and a gap is reported, not filled.
 
 Respond in [language].
 ```

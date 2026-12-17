@@ -1,10 +1,10 @@
 # Gate
 
-Twenty-one checks a finished prompt passes before delivery. Put the prompt and its tool definition in a file named prompt.md in the folder you work from, unfenced, so each check can read it. Fence only source material quoted from the user. Each check names the rule it enforces.
+Twenty-two checks a finished prompt passes before delivery. Put the prompt and its tool definition in a file named prompt.md in the folder you work from, unfenced, so each check can read it. Fence only source material quoted from the user. Each check names the rule it enforces.
 
-Run the checks that apply to the prompt type. Checks 10 and 11 apply to multimodal and tool or agent prompts. Checks 17 and 19 apply when a multi-model or phased request is in play, check 18 to a critique request, and check 21 when the prompt's model acts.
+Run the checks that apply to the prompt type. Checks 10 and 11 apply to multimodal and tool or agent prompts. Checks 17 and 19 apply when a multi-model or phased request is in play, check 18 to a critique request, check 21 when the prompt's model acts, and check 22 when the prompt makes factual claims or acts.
 
-**Brought-in path.** A prompt the user supplies for critique enters at check 18. A finding cites one of checks 1 to 17, 19, 20, and 21 as the rule it breaks. Those checks judge the rewrite, and run only when the user asks for one.
+**Brought-in path.** A prompt the user supplies for critique enters at check 18. A finding cites one of checks 1 to 17, 19, 20, 21, and 22 as the rule it breaks. Those checks judge the rewrite, and run only when the user asks for one.
 
 Run checks 12 and 15 with the agent's file and search tools, using the table below. When the host has a POSIX shell, the command under each check is an equivalent route. The agent route is primary; the command is the fallback.
 
@@ -21,8 +21,8 @@ The other checks are reads against a named rule, so they need no shell.
 |---|---|
 | 1 Analyse silently | 16 |
 | 2 Resolve ambiguity | 13, 14, 16 |
-| 3 Build the prompt | 12, 15, 17, 19, 20, 21 |
-| 4 Check the prompt | 1 to 21, as they apply |
+| 3 Build the prompt | 12, 15, 17, 19, 20, 21, 22 |
+| 4 Check the prompt | 1 to 22, as they apply |
 | 5 Refine or critique | 18 |
 
 ## Checks
@@ -82,3 +82,5 @@ This check needs judgement. Done when every match is a slot you filled. Bracket 
 **20. Grounding.** When the prompt's task depends on external data, the prompt names the source, requires every figure to come from it, and forbids invented precision, and the self-check traces each figure to that source. Done when a data-dependent prompt carries all three, or the task needs no external data.
 
 **21. Action claims.** When the prompt's model acts, such as by calling a tool or reading a file, the prompt requires the model to perform each action it claims rather than only describe it, requires every claim about a completed action to match a step that ran or a tool result that came back, and requires a missing, empty, or failed result to be reported as such. The self-check matches every action claim to a step that ran. Done when an acting prompt carries all of this, or the model only writes text.
+
+**22. Veracity check.** The prompt carries a veracity check with three clauses: every factual claim traces to a named source or tool result, every action claim matches a step that ran, and a missing, empty, or failed result is reported rather than filled with an estimate. Done when a prompt that makes factual claims or acts carries the check, or the prompt is a tool definition.
