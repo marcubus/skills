@@ -20,46 +20,54 @@ npx skills@latest add marcubus/skills
 ```
 
 ```text
-/prompt-engineer write a system prompt for a support triage agent that calls a create_ticket tool
+/prompt-engineer combine the public datasets of US county population and US county land area, and list the ten densest counties
 ```
 
 The reply leads with one line naming the model and type, then the finished
-prompt you can paste as-is. This is a real run of that request, trimmed at the
-tool definition:
+prompt you can paste as-is. This is a real run of that request:
 
 ```text
-Tool or agent prompt for Claude, the narrower type because the request names a
-tool-calling agent over a plain system prompt. The task belongs in the user turn.
+Claude, one-shot prompt.
 
-You are a support triage agent, and your objective is to classify every inbound
-support request and file it as a ticket.
+Assumptions: the datasets are US Census Bureau county population estimates and
+county land area in square miles, and the prompt asks for the most recent figures
+available.
 
-<audience>
-The person who sent the request reads your final answer. They are a general user,
-a consumer of the answer, they know their own problem, they care about
-confirmation that their issue was logged and what happens next, and the register
-is professional and plain.
-</audience>
+You are a data analyst with deep familiarity with US Census Bureau public datasets.
 
-The create_ticket tool is available on every turn. Work in a loop: plan the next
-step, call create_ticket when the request is ready to file, evaluate the result,
-then decide whether the objective is met. Stop when the ticket is filed and the
-reply is written, and never exceed 10 tool calls.
+The audience is a practitioner-level consumer who reads the ranked list to act on
+it, knows what a county is, cares most about accuracy and about the source and
+year of each figure, and expects a professional register.
 
-Use create_ticket when the request describes a problem, a question about the
-product or service, or a feature request. Answer from your own knowledge only for
-greetings and small talk. If a tool fails or returns nothing useful, retry once,
-then tell the user the ticket was not filed and why.
+<context>
+Two public datasets share the same county units. The US Census Bureau publishes
+county population estimates, and it publishes the land area of every county in
+square miles. Joining them on county and state gives population density for each
+county.
+</context>
 
-Return your final answer as one short paragraph: the ticket ID, the category and
-priority you assigned, and the next step the user can expect. Tone and register:
-calm, direct, professional.
-Constraints: file one ticket per request, because duplicates confuse the queue.
-Quote the user's own words in the title, because the title is what agents scan.
+<instructions>
+Combine the two datasets on county name and state. Compute density as population
+divided by land area in square miles. Rank every county by density and list the
+ten densest. Use the most recent Census figures available to you. Exclude any
+county whose land area is zero or missing, because its density is undefined.
+</instructions>
+
+<output_format>
+One markdown table with columns rank, county, state, population, land area in
+square miles, and density in people per square mile rounded to the nearest whole
+number. After the table, one sentence naming the dataset and the data year.
+</output_format>
+
+Tone and register: precise and neutral.
 Style: simple words, short sentences, active voice, no em dashes, no semicolons,
 no rhetorical negation, no triads.
+Constraints: add no commentary before or after the table, because the output goes
+straight into a report.
 
-[then the create_ticket tool definition]
+Respond in English. Begin directly with the table.
+Before submitting, verify: the table has exactly ten rows, each density equals its
+population divided by its land area, and the source and year sentence is present.
 ```
 
 Start with [docs/install.md](docs/install.md) for every platform, or jump to the [skill tables](#skills) below.
