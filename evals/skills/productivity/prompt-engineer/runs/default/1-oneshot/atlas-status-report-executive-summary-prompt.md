@@ -1,4 +1,4 @@
-Claude, one-shot, MODEL-CLAUDE.md.
+Claude, one-shot.
 
 Assumptions: target model defaulted to Claude, prompt type one-shot, the report is embedded as source material so the prompt pastes as-is, output language English.
 

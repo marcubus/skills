@@ -75,14 +75,14 @@ Several targets, or a side-by-side comparison, go through Multi-model prompts in
 
 ## Prompt type
 
-Pick one type. A request that names two takes the narrower: tool or agent over system prompt, system prompt over one-shot. The reply line names the type you picked and the reason when the user named another. When the request needs both a tool definition and an agent prompt, deliver the agent prompt first and the tool definition below it.
+Pick one type. A request that names two takes the narrower: tool or agent over system prompt, system prompt over one-shot. When the request needs both a tool definition and an agent prompt, deliver the agent prompt first and the tool definition below it.
 
 | Type | When | Deliverable |
 |---|---|---|
-| One-shot, default | the user wants a prompt to paste into a chat | one line naming the model, type, and model file, then the prompt |
-| System prompt | the user wants standing instructions | one line naming the model, type, and model file, and stating that the task belongs in the user turn, then the prompt |
-| User turn | the user wants one message inside an ongoing conversation | one line naming the model, type, and model file, then the prompt, with the context settled in Step 2 |
-| Tool or agent | the user wants a tool definition or an agent system prompt | one line naming the model, type, and model file, and stating that the task belongs in the user turn, then the prompt, with the kind settled in Step 2 |
+| One-shot, default | the user wants a prompt to paste into a chat | one line naming the model and type, then the prompt |
+| System prompt | the user wants standing instructions | one line naming the model and type, then the prompt |
+| User turn | the user wants one message inside an ongoing conversation | one line naming the model and type, then the prompt, with the context settled in Step 2 |
+| Tool or agent | the user wants a tool definition or an agent system prompt | one line naming the model and type, then the prompt, with the kind settled in Step 2 |
 | Critique or variants | the user wants a review, a test plan, an improvement, or options | findings, a test plan, or variants, with no rewritten prompt unless asked |
 
 **Modifiers.** Apply these on top of the chosen type, not as separate types:

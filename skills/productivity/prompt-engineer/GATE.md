@@ -59,9 +59,9 @@ awk '/^```/{fence=!fence; next} /^Banned words:/{next} !fence' prompt.md | grep 
 
 Done when the check returns nothing and the `Style:` line matches the compact line in `SKILL.md` Style.
 
-**13. Target.** The reply line names the model, the type, and the model file. For a system or agent prompt it also states that the task belongs in the user turn. The matching model file is named. Done when the line is present, or the portable fallback is stated for a target with no file. A setting the target needs outside the prompt sits on a line below the prompt.
+**13. Target.** The reply line names the model and the type. The matching model file is applied to the prompt, but the line does not name it, because the agent the prompt runs on may not carry that file. A setting the target needs outside the prompt sits on a line below the prompt. Done when the line is present.
 
-**14. Type.** One type is named, and the deliverable matches its row in Prompt type. Done when a request naming two types resolved to the narrower one, and the reply line gives the reason.
+**14. Type.** The deliverable matches its row in Prompt type. Done when a request naming two types resolved to the narrower one, and the reply line gives the reason.
 
 **15. Slots.** Every slot is filled.
 

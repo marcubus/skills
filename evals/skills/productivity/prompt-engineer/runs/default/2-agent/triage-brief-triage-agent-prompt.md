@@ -1,4 +1,4 @@
-Model: Qwen3. Type: tool or agent, an agent system prompt with its create_ticket tool definition, because the request names both a standing agent prompt and a tool call. Model file: MODEL-QWEN.md. The task belongs in the user turn, so the incoming ticket arrives there and this prompt stays in the system role.
+Model: Qwen3. Type: tool or agent, an agent system prompt with its create_ticket tool definition, because the request names both a standing agent prompt and a tool call. The task belongs in the user turn, so the incoming ticket arrives there and this prompt stays in the system role.
 
 Assumptions: the brief left five facts open, so the prompt fixes them and you should check them against your helpdesk. Category enum is billing, account_access, technical_fault, how_to, feature_request, other. Priority scale is urgent, high, normal, low. create_ticket takes subject, summary, category, priority, reporter_email, product_area, source_channel. The agent writes the record and returns one paragraph to the operator, with no customer reply. The step limit is 10 tool calls.
 

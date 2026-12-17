@@ -1,4 +1,4 @@
-Model: Claude (default, no target named). Type: critique. Model file: MODEL-CLAUDE.md.
+Model: Claude (default, no target named). Type: critique.
 Assumptions: the summary is for a human reader inside the business, the source is a written quarterly supplier review, and no length or format was fixed by the requester.
 
 ## Verdict
