@@ -46,6 +46,23 @@ Respond in English. Begin directly with the list.
 Before submitting, verify: the list has exactly ten entries, each has a county, a state, and a population figure, and the ranking is in descending order of population.
 ```
 
+The model returns:
+
+```text
+1. Los Angeles County, California, 9,822,613 (2023)
+2. Cook County, Illinois, 5,035,065 (2023)
+3. Harris County, Texas, 4,731,145 (2023)
+4. Maricopa County, Arizona, 4,428,402 (2023)
+5. San Diego County, California, 3,293,434 (2023)
+6. Orange County, California, 3,178,167 (2023)
+7. Miami-Dade County, Florida, 2,701,767 (2023)
+8. Dallas County, Texas, 2,613,535 (2023)
+9. Riverside County, California, 2,422,843 (2023)
+10. King County, Washington, 2,269,675 (2023)
+
+Source: US Census Bureau county population estimates, 2023.
+```
+
 Start with [docs/install.md](docs/install.md) for every platform, or jump to the [skill tables](#skills) below.
 
 ## Install
