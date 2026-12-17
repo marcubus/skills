@@ -85,6 +85,7 @@ An agent system prompt governs a model that plans, calls tools, observes results
 - **Tool-use policy**: when to call a tool versus answer from knowledge. Prefer retrieval over memory for factual claims.
 - **Stopping conditions**: when to stop, the step limit, and when to ask the user instead of continuing.
 - **Error handling**: what to do when a tool fails, times out, or returns empty.
+- **Action truth**: the agent performs each action it claims rather than only describing it, every claim about a completed action matches a tool result or a step that ran, and a missing, empty, or failed result is reported as such, never filled in with an estimate.
 - **Output contract**: the shape of the final answer the user sees.
 - **Safety constraints**: the actions that need confirmation before they run.
 
