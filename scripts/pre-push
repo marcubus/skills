@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Pre-push hook: run the same gates CI runs before a push leaves the machine.
+set -e
+make check
+make spell

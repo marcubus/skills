@@ -1,6 +1,8 @@
 # Install
 
-Every route installs the same skills from `skills/productivity/`. Pick the route that matches your agent. Do not install the same skill twice through two routes, because the agent will list it twice.
+This page covers every install route. For what the skills are and a five-second example, see the [repo README](../README.md).
+
+Every route installs the same skills from `skills/productivity/` and `skills/creative/`. Pick the route that matches your agent. Do not install the same skill twice through two routes, because the agent will list it twice.
 
 Hosted assistants without a skill loader need the manual paste steps at the end. The same pattern works for each skill: paste its `SKILL.md` body, then upload its reference files.
 
@@ -27,9 +29,9 @@ Every gate leads with the agent's file or search operation and the result that p
 npx skills@latest add marcubus/skills
 ```
 
-Omit `-a` to choose from the agents detected on your machine. Add `-a opencode` or `-a claude-code` to preselect. Add `-g` for a global install. Add `--skill prompt-engineer` for one skill.
+The command picks agents interactively. Add `-a opencode` or `-a claude-code` to preselect. Add `-g` for a global install. Add `--skill prompt-engineer` for one skill.
 
-The installer discovers `skills/productivity/<skill>/SKILL.md`, links the folders into each agent's skill directory, and records them in `skills-lock.json`.
+The installer discovers `skills/<bucket>/<skill>/SKILL.md` in both buckets, links the folders into each agent's skill directory, and records them in `skills-lock.json`.
 
 Update with:
 
@@ -65,7 +67,7 @@ scripts/install.sh --dest ~/.config/opencode/skills
 
 Manual install:
 
-1. Copy or symlink each folder in `skills/productivity/` into `~/.config/opencode/skills/`.
+1. Copy or symlink each folder in `skills/productivity/` and `skills/creative/` into `~/.config/opencode/skills/`.
 2. Keep each folder intact, so `SKILL.md` and its reference files stay together.
 3. Start a new session so OpenCode discovers the skill.
 4. Ask in plain language, for example: write me a prompt for a non-technical executive summary, targeting ChatGPT.
@@ -151,7 +153,7 @@ Regular Microsoft 365 Copilot Chat, not Copilot Studio.
 1. Sign in at <https://m365.cloud.microsoft/chat>, or open Copilot in Teams.
 2. Choose Create an agent, or open the Agents area and pick New agent.
 3. Name the agent Prompt Engineer and give the agent a short description.
-4. Paste the body of `skills/productivity/prompt-engineer/SKILL.md` into the Instructions box. Start at the `# Prompt Engineer` heading. The front matter is for skill loaders; the body is what the hosted assistant needs.
+4. Paste the body of `skills/productivity/prompt-engineer/SKILL.md` into the Instructions box. Start at the `# Prompt Engineer` heading. The front matter is for skill loaders. The body is what the hosted assistant needs.
 5. Under Knowledge, add the five model knowledge files from the same folder. Upload them from OneDrive or SharePoint, since Copilot grounds agents on Microsoft 365 content.
 6. Save, then open the agent from Copilot Chat and describe the prompt you want.
 

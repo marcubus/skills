@@ -3,7 +3,7 @@ PYTHON ?= python3
 VERSION := $(shell cat VERSION)
 TAG := v$(VERSION)
 
-.PHONY: help check version tag
+.PHONY: help check spell hooks version tag
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -12,6 +12,13 @@ help: ## Show this help
 check: ## Run the repository checks (frontmatter, manifests, links, version, secrets)
 	$(PYTHON) scripts/check.py
 	bash -n scripts/install.sh
+
+spell: ## Run the spell check (codespell) over docs and skills
+	$(PYTHON) -m codespell_lib --skip="evals,.git,*.png,*.excalidraw" -I .codespellignore .
+
+hooks: ## Install the pre-push hook that runs check and spell
+	chmod +x scripts/pre-push
+	cp scripts/pre-push .git/hooks/pre-push
 
 version: ## Print the CalVer version
 	@echo $(VERSION)

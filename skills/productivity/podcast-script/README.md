@@ -18,10 +18,6 @@ You can optionally reference an existing persona from `podcast-host-personas` fo
 
 ## Install
 
-### GitHub Copilot Chat, Claude Code/Chat, Gemini CLI
-
-Download `podcast-script.zip` from [GitHub releases](https://github.com/marcubus/skills/releases) and drag it into your chat interface's **Skill Create** front end. The skill installs immediately.
-
 ### Any Agent with Skill Loader
 
 ```bash

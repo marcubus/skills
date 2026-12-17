@@ -15,17 +15,17 @@ answered.
 
 ## Add or change a skill
 
-1. Create or edit `skills/productivity/<name>/SKILL.md`.
+1. Create or edit `skills/<bucket>/<name>/SKILL.md`, where the bucket is `productivity` or `creative`.
 2. Quote the `name` and `description` frontmatter values. An unquoted colon and
    space breaks YAML parsing, and the installer silently skips the skill.
 3. Add the skill path to the `skills` array in `.claude-plugin/plugin.json`.
-4. Add the skill to `skills/productivity/README.md` and the top-level
-   `README.md`.
-5. Add evals under `evals/skills/productivity/<name>/`. A scenario needs a
+4. Add the skill to its bucket `README.md` and the top-level `README.md`.
+5. Add evals under `evals/skills/<bucket>/<name>/`. A scenario needs a
    brief, the expected result, and a recorded run.
 6. Run `make check`, or `python3 scripts/check.py` plus `bash -n
    scripts/install.sh`, and check both pass. On Windows, use `python` or
    `py -3` in place of `python3`.
+7. Run `make spell` for the spell check. It needs `pip install codespell`.
 
 A skill folder holds only what the agent reads at run time: `SKILL.md`, its
 reference files, examples, and an `agents/openai.yaml` manifest. Evals live
@@ -41,12 +41,18 @@ matters. Do not write "simply", "just", or "obviously".
 A rule that cannot be checked is a wish. If you add a requirement, say where it
 is verified: a gate check, an eval, or `scripts/check.py`.
 
+## Conduct
+
+Be direct and kind. Critique the work, not the person. See `CODE_OF_CONDUCT.md`.
+
 ## Commits and pull requests
 
 - One change per commit, in the imperative mood: `Add podcast-host-personas`,
   not `Added ...` or `Fixes ...`.
 - Fill in the pull request template, including the test plan.
 - `make check` must pass before review.
+- Run `make hooks` once to install a pre-push hook that runs `make check` and
+  `make spell` before a push leaves your machine.
 - Do not commit a generated persona, a review report, or a secret. All three are
   gitignored, and `scripts/check.py` fails the build if one slips in.
 
@@ -72,5 +78,7 @@ has an entry for it, and then publishes a GitHub release with generated notes.
 Use the bug report template. Include the skill, the model or agent you ran it
 in, the brief you gave, and what came back. If the output is a persona or a
 script, paste the profile or the compiled text, not a screenshot.
+
+For a new skill or an idea, open an issue describing the skill and when it should fire.
 
 For a security issue, follow `SECURITY.md` instead of opening an issue.

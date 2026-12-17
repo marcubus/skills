@@ -7,10 +7,10 @@ Evals are test scenarios that verify each skill works correctly in real use case
 
 ## Structure
 
-Each skill has its own eval directory mirroring the skill path:
+Each skill has its own eval directory mirroring the skill path, under the `productivity` or `creative` bucket:
 
 ```
-evals/skills/productivity/<skill>/
+evals/skills/<bucket>/<skill>/
 ├── README.md          # Eval documentation for this skill
 ├── fixtures/          # Test input data
 │   └── <fixture-name>.<ext>
@@ -27,7 +27,7 @@ evals/skills/productivity/<skill>/
 
 To add an eval for a skill:
 
-1. Create the directory structure under `evals/skills/productivity/<skill>/`
+1. Create the directory structure under `evals/skills/<bucket>/<skill>/`
 2. Add test scenarios in `runs/default/` with descriptive names
 3. Include fixtures that represent realistic user inputs
 4. Record expected outputs and actual results
