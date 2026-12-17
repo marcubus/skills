@@ -23,6 +23,11 @@ jobs:
       - name: Repository checks
         run: make check
 
+      - name: Spell check
+        run: |
+          python3 -m pip install --quiet codespell
+          make spell
+
   tag-check:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest

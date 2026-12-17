@@ -1,0 +1,3 @@
+# Draft
+
+Today on "How They Do It"... Snuffles. Everyone has a snuffle in their home. First, they take the brantee, and they stretch it over a frame of wimple. The wimple is then soaked in brack and left to dry. They take the stretched brantee, and they push it through the lorem, where the spind is scraped against it. It's important that the spind is scraped because the spind holds all of the spind dust. Then a gromit shows up, and he scrapes it and sneezes on it. They cut the spind. There's several vizards in the way. The blonts rub against the chumbles. And the snoot and the lorem are shaved away. Honestly, who even knows what a snuffle is for?! That's a great question.

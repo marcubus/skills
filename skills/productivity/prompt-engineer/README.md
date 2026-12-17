@@ -16,10 +16,6 @@ Invoke as a skill: `/prompt-engineer`. Tell it what you want the prompt to do. E
 
 ## Install
 
-### GitHub Copilot Chat, Claude Code/Chat, Gemini CLI
-
-Download `prompt-engineer.zip` from [GitHub releases](https://github.com/marcubus/skills/releases) and drag it into your chat interface's **Skill Create** front end. The skill installs immediately.
-
 ### Any Agent with Skill Loader
 
 ```bash

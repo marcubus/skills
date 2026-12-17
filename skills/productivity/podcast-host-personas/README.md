@@ -16,10 +16,6 @@ Invoke as a skill: `/podcast-host-personas`. Tell it the host you need. Example:
 
 ## Install
 
-### GitHub Copilot Chat, Claude Code/Chat, Gemini CLI
-
-Download `podcast-host-personas.zip` from [GitHub releases](https://github.com/marcubus/skills/releases) and drag it into your chat interface's **Skill Create** front end. The skill installs immediately.
-
 ### Any Agent with Skill Loader
 
 ```bash

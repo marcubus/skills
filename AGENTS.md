@@ -1,6 +1,6 @@
 # Agent notes
 
-Skills live in `skills/productivity/<skill>/SKILL.md`. Each skill is a self-contained folder. `SKILL.md` may point at reference files in the same folder, so install the whole folder.
+Skills live in `skills/<bucket>/<skill>/SKILL.md`, where the bucket is `productivity` or `creative`. Each skill is a self-contained folder. `SKILL.md` may point at reference files in the same folder, so install the whole folder.
 
 Install routes:
 
@@ -10,11 +10,11 @@ Install routes:
 
 ## Add or change a skill
 
-1. Create or edit `skills/productivity/<name>/SKILL.md`.
+1. Create or edit `skills/<bucket>/<name>/SKILL.md`, where the bucket is `productivity` or `creative`.
 2. Quote the `name` and `description` frontmatter values. An unquoted colon and space breaks YAML parsing, and the installer skips the skill.
 3. Add the path to the `skills` array in `.claude-plugin/plugin.json`.
-4. Add the skill to `skills/productivity/README.md` and the top-level `README.md`.
-5. Add evals under `evals/skills/productivity/<name>/`.
+4. Add the skill to its bucket `README.md` and the top-level `README.md`.
+5. Add evals under `evals/skills/<bucket>/<name>/`.
 6. Run `npx skills@latest add . --list` and check the skill appears.
 
 ## Style

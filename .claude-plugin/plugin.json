@@ -30,6 +30,7 @@
     "./skills/productivity/adr",
     "./skills/productivity/bullshit",
     "./skills/productivity/create-diagram",
-    "./skills/productivity/stoneman"
+    "./skills/productivity/stoneman",
+    "./skills/creative/plumbus"
   ]
 }
