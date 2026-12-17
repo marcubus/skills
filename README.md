@@ -23,8 +23,9 @@ npx skills@latest add marcubus/skills
 /prompt-engineer write a system prompt for a support triage agent that calls a create_ticket tool
 ```
 
-The reply is one finished prompt you can paste as-is, with no preamble. This is a
-real run of that request, trimmed at the tool definition:
+The reply leads with one line naming the model, type, and model file, then the
+finished prompt you can paste as-is. This is a real run of that request, trimmed
+at the tool definition:
 
 ```text
 Tool or agent prompt for Claude (MODEL-CLAUDE.md), the narrower type because the
@@ -61,6 +62,9 @@ no rhetorical negation, no triads.
 
 [then the create_ticket tool definition]
 ```
+
+The header names the model file for your target. This run used the default,
+Claude. On another agent the file in that line changes; the prompt body does not.
 
 Start with [docs/install.md](docs/install.md) for every platform, or jump to the [skill tables](#skills) below.
 
