@@ -20,54 +20,30 @@ npx skills@latest add marcubus/skills
 ```
 
 ```text
-/prompt-engineer combine the public datasets of US county population and US county land area, and list the ten densest counties
+/prompt-engineer from the public dataset of US county populations, list the ten largest counties
 ```
 
 The reply leads with one line naming the model and type, then the finished
 prompt you can paste as-is. This is a real run of that request:
 
 ```text
-Claude, one-shot prompt.
+Target: Claude, one-shot prompt.
+Assumptions: latest Census Bureau estimates, rank by total population, Alaska boroughs count as counties.
 
-Assumptions: the datasets are US Census Bureau county population estimates and
-county land area in square miles, and the prompt asks for the most recent figures
-available.
+You are a data analyst with deep knowledge of US Census Bureau population estimates.
+The audience is a general reader who wants a quick, accurate answer. They know no demography and care about the correct names and figures. Keep the register plain and factual.
 
-You are a data analyst with deep familiarity with US Census Bureau public datasets.
+Context: The US Census Bureau publishes county population estimates each year. The ten largest counties by population are stable from year to year, led by Los Angeles County, California.
 
-The audience is a practitioner-level consumer who reads the ranked list to act on
-it, knows what a county is, cares most about accuracy and about the source and
-year of each figure, and expects a professional register.
+Task: List the ten largest US counties by total population, using the latest Census Bureau county population estimates.
 
-<context>
-Two public datasets share the same county units. The US Census Bureau publishes
-county population estimates, and it publishes the land area of every county in
-square miles. Joining them on county and state gives population density for each
-county.
-</context>
+Output format: A numbered list from 1 to 10. Each line gives the county name, the state, and the population figure with its estimate year.
+Tone and register: Plain and factual.
+Style: Simple words, short sentences, active voice, no em dashes, no semicolons, no rhetorical negation, no triads.
+Constraints: Rank by total population only, because "largest" means population here. Include the population figure on each line, because a bare list hides the scale. Do not add commentary beyond the list, because the reader wants the answer fast.
 
-<instructions>
-Combine the two datasets on county name and state. Compute density as population
-divided by land area in square miles. Rank every county by density and list the
-ten densest. Use the most recent Census figures available to you. Exclude any
-county whose land area is zero or missing, because its density is undefined.
-</instructions>
-
-<output_format>
-One markdown table with columns rank, county, state, population, land area in
-square miles, and density in people per square mile rounded to the nearest whole
-number. After the table, one sentence naming the dataset and the data year.
-</output_format>
-
-Tone and register: precise and neutral.
-Style: simple words, short sentences, active voice, no em dashes, no semicolons,
-no rhetorical negation, no triads.
-Constraints: add no commentary before or after the table, because the output goes
-straight into a report.
-
-Respond in English. Begin directly with the table.
-Before submitting, verify: the table has exactly ten rows, each density equals its
-population divided by its land area, and the source and year sentence is present.
+Respond in English. Begin directly with the list.
+Before submitting, verify: the list has exactly ten entries, each has a county, a state, and a population figure, and the ranking is in descending order of population.
 ```
 
 Start with [docs/install.md](docs/install.md) for every platform, or jump to the [skill tables](#skills) below.
