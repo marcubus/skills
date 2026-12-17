@@ -78,3 +78,5 @@ This check needs judgement. Done when every match is a slot you filled. Bracket 
 **18. Critique or variants.** Every finding names its gate check, or every variant names its axis and trade-off, or the improve rule held: only the identified parts changed. Done when the branch taken leaves its evidence: a changed prompt, a finding with a check number, or a variant with an axis and a trade-off.
 
 **19. Phased plan** (`BRANCHES.md`). Every phase carries an objective, steps, a binary validation criterion, and sample questions, each with an expected answer or behaviour. Done when every validation criterion passes the binary test.
+
+**20. Grounding.** When the prompt's task depends on external data, the prompt names the source, requires every figure to come from it, and forbids invented precision, and the self-check traces each figure to that source. Done when a data-dependent prompt carries all three, or the task needs no external data.
