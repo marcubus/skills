@@ -27,38 +27,48 @@ The reply leads with one line naming the model and type, then the finished
 prompt you can paste as-is. This is a real run of that request:
 
 ```text
-Target: Claude, one-shot prompt.
-Assumptions: latest Census Bureau estimates, rank by total population, Alaska boroughs count as counties.
+Claude, one-shot prompt.
+
+Assumptions: the dataset is the US Census Bureau Vintage 2023 Population Estimates. "Largest" means resident population. The list is capped at exactly ten counties.
 
 You are a data analyst with deep knowledge of US Census Bureau population estimates.
-The audience is a general reader who wants a quick, accurate answer. They know no demography and care about the correct names and figures. Keep the register plain and factual.
+The output will be read by a general audience that wants a reliable ranked list.
 
-Context: The US Census Bureau publishes county population estimates each year. The ten largest counties by population are stable from year to year, led by Los Angeles County, California.
+<audience>
+Novice level, consumer of the list, no prior context on county data, cares about accuracy and completeness, professional register.
+</audience>
 
-Task: List the ten largest US counties by total population, using the latest Census Bureau county population estimates.
+<context>
+The task depends on one public dataset: the US Census Bureau Vintage 2023 Population Estimates for counties. Every population figure must come from this dataset. Do not use figures from other years or other sources.
+</context>
 
-Output format: A numbered list from 1 to 10. Each line gives the county name, the state, and the population figure with its estimate year.
-Tone and register: Plain and factual.
-Style: Simple words, short sentences, active voice, no em dashes, no semicolons, no rhetorical negation, no triads.
-Constraints: Rank by total population only, because "largest" means population here. Include the population figure on each line, because a bare list hides the scale. Do not add commentary beyond the list, because the reader wants the answer fast.
+Task: List the ten largest US counties by resident population, using the dataset named in the context.
 
-Respond in English. Begin directly with the list.
-Before submitting, verify: the list has exactly ten entries, each has a county, a state, and a population figure, and the ranking is in descending order of population.
+Output format: A numbered list from 1 to 10, each line giving the rank, the county name, the state, and the population figure as it appears in the dataset. End with one line naming the dataset and the estimate year.
+Tone and register: precise and neutral.
+Style: simple words, short sentences, active voice, no em dashes, no semicolons, no rhetorical negation, no triads.
+Constraints: Rank by resident population alone, because the request asks for the largest counties. Include Alaska's boroughs and census areas and Louisiana's parishes in the ranking, because the dataset counts them as counties. Write "missing" for any population figure the dataset leaves empty, because the list must not invent numbers.
+
+Respond in English. Begin directly with the output.
+Before submitting, verify: the list has exactly ten lines, each line carries rank, county, state, and population, and every figure matches the named dataset.
+Veracity: every factual claim traces to a named source or tool result, every action claim matches a step that ran, and a gap is reported, not filled.
 ```
 
 The model returns:
 
 ```text
-1. Los Angeles County, California: 9,694,934 (2025 estimate)
-2. Cook County, Illinois: 5,194,625 (2025 estimate)
-3. Harris County, Texas: 5,045,026 (2025 estimate)
-4. Maricopa County, Arizona: 4,689,558 (2025 estimate)
-5. San Diego County, California: 3,282,248 (2025 estimate)
-6. Orange County, California: 3,149,507 (2025 estimate)
-7. Miami-Dade County, Florida: 2,802,029 (2025 estimate)
-8. Dallas County, Texas: 2,661,397 (2025 estimate)
-9. Kings County, New York: 2,653,963 (2025 estimate)
-10. Riverside County, California: 2,544,916 (2025 estimate)
+1. Los Angeles County, California, 9,719,765
+2. Cook County, Illinois, 5,111,566
+3. Harris County, Texas, 4,781,337
+4. Maricopa County, Arizona, 4,555,833
+5. San Diego County, California, 3,277,176
+6. Orange County, California, 3,150,372
+7. Miami-Dade County, Florida, 2,673,056
+8. Dallas County, Texas, 2,601,993
+9. Kings County, New York, 2,589,531
+10. Riverside County, California, 2,474,241
+
+Dataset: US Census Bureau Vintage 2023 Population Estimates for counties (co-est2023-alldata.csv, POPESTIMATE2023), estimate year 2023.
 ```
 
 Start with [docs/install.md](docs/install.md) for every platform, or jump to the [skill tables](#skills) below.
