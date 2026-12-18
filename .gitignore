@@ -9,11 +9,17 @@ __pycache__/
 # Review reports stay local: they are a snapshot of one audit, not the skill.
 reviews/
 
+# Research runs stay local: they are the output of one run, not the skill.
+runs/
+
 # Personal posture: the reviewer's own standard, never published.
 skills/productivity/policy-review/POSTURE.local.md
 
 # Personal output path: where this reader keeps reports, never published.
 skills/productivity/deep-research/OUTPUT.local.md
+
+# Personal research config: seeded sources and tuning, never published.
+skills/productivity/mai-research/CONFIG.local.md
 
 # Local search config: endpoints and keys for one project, never published.
 .search-override.json

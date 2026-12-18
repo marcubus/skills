@@ -1,0 +1,4 @@
+Source: https://example.com/backups
+Date: 2025-04-01
+
+Body text. Three copies on two media with one offsite is the standard home rule, and most home users follow a variant of it. The rule survives because it separates the failure modes: media failure, site failure, and human error.

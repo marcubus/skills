@@ -111,6 +111,7 @@ These skills fire on their own when the task fits. Type the name to run one dire
 | Skill | Description |
 | --- | --- |
 | [prompt-engineer](skills/productivity/prompt-engineer/SKILL.md) | Turns a rough request into one finished prompt for a target AI model. Also critiques, tests, and improves prompts. |
+| [mai-research](skills/productivity/mai-research/SKILL.md) | Topic research as retrieval. The internet acts as a RAG provider: maps a topic with five fixed probes, evidences its features and gotchas with concurrent getters, and returns a summary with sources. Keeps the research in a scratch pad, never the caller's context. |
 
 ## Evals
 

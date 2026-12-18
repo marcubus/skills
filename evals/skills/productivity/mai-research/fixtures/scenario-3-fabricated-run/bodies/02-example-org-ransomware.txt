@@ -1,0 +1,6 @@
+Source: https://example.org/ransomware
+Date: 2023-08-15
+
+Body text. Offline backups are the only defence that survives ransomware,
+because a connected backup can be encrypted or deleted along with the
+original. Air-gapped or offline copies cannot be touched by the malware.
