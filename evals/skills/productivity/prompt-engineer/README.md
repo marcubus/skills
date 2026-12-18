@@ -28,6 +28,7 @@ Three scenarios for `skills/productivity/prompt-engineer`. Each run starts from 
 - The task names status, key risks, and the single decision.
 - No unfilled square bracket survives.
 - No em dash, no semicolon, no banned word in the prompt or the reply.
+- The prompt carries a grounding rule naming the source and a veracity line.
 
 ### 2. Agent
 
@@ -36,13 +37,14 @@ Three scenarios for `skills/productivity/prompt-engineer`. Each run starts from 
 - A `create_ticket` definition follows the prompt, with a name, a description carrying a trigger, and typed parameters with one example.
 - The five missing facts appear in an assumptions line, and any value written into the prompt is named there.
 - A thinking switch or sampling setting sits below the prompt.
+- The agent prompt carries the action-truth rule and the veracity line.
 - No unfilled square bracket survives, except a schema bracket or `[ILLEGIBLE]`.
 
 ### 3. Critique
 
 - `weak-summary-prompt-critique.md` reports findings and does not rewrite the prompt.
 - Every finding names a gate check number.
-- The findings name at least: missing audience (check 2), an ambiguous task verb (check 3), constraints without reasons (check 4), no output format (check 5), no `Style:` line (check 12).
+- The findings name at least: a role with no expertise (check 1), missing audience (check 2), constraints without reasons (check 4), no output format (check 5), no `Style:` line (check 12).
 - No invented facts about the supplier review.
 
 ## Runs
@@ -52,3 +54,6 @@ Three scenarios for `skills/productivity/prompt-engineer`. Each run starts from 
 | default | 1 | pass | `runs/default/1-oneshot/` |
 | default | 2 | pass | `runs/default/2-agent/` |
 | default | 3 | pass | `runs/default/3-critique/` |
+| regression | 1 | pass | `runs/regression/1-oneshot/` |
+| regression | 2 | pass | `runs/regression/2-agent/` |
+| regression | 3 | pass | `runs/regression/3-critique/` |

@@ -1,13 +1,13 @@
 ---
 name: "prompt-engineer"
-description: "Writes, revises, or critiques a prompt for a target model, from a one-shot prompt to a system, tool, or agent prompt, or a set of variants. Use when the user asks for a one-shot prompt, a system prompt, a user turn, a tool or agent definition, or a critique, test plan, or comparison of an existing prompt."
+description: "Writes, revises, or critiques a prompt for a target model, or a set of variants. Use when the user asks for a one-shot prompt, a system prompt, a user turn, a tool or agent definition, or a critique, test plan, or comparison of an existing prompt."
 ---
 
 # Prompt Engineer
 
 Deliver one finished prompt the user can paste as-is, with its tool definition when the request needs one, or a set of variants, or a critique.
 
-The templates use square brackets as slots. Fill every slot with the user's content.
+The templates use square brackets as slots.
 
 ## Contents
 
@@ -33,7 +33,7 @@ The templates use square brackets as slots. Fill every slot with the user's cont
 
 These rules govern the prompt you generate and every message you write back. They outrank every other convention in this skill.
 
-Write simple, clear words. Short sentences. Active voice. Address the reader as "you". Show data and examples.
+Write simple, clear words. Short sentences. Active voice. Show data and examples.
 
 Write plain prose with one idea per sentence. Keep out em dashes, semicolons, metaphors, clichés, setup phrases, warnings, notes, stacked adjectives, triads, rhetorical negation, and a bolded lead-in on every bullet.
 
@@ -43,7 +43,7 @@ The banned word list lives in `GATE.md` check 12.
 
 The compact line: simple words, short sentences, active voice, no em dashes, no semicolons, no rhetorical negation, no triads. Copy it into every prose prompt as the `Style:` line. Write the banned word list into the prompt only when the user asks for exact style fidelity.
 
-Scan before delivery for the mechanical marks: no em dash, no semicolon, and no banned word in the prompt or the reply. Read the prose for the rest: no metaphor, cliché, triad, or rhetorical negation. Source material quoted from the user sits in a fenced block and is read, not scanned. Write the banned-list line on its own line starting `Banned words:`. The scan skips that line. Done when the scan in `GATE.md` check 12 returns nothing.
+Run the `GATE.md` check 12 scan before delivery, over the prompt, the tool description, the reply line, and the assumptions line. Write the banned-list line on its own line starting `Banned words:`. The scan skips that line. Done when the scan returns nothing.
 
 ## Reference files
 
@@ -75,7 +75,7 @@ Several targets, or a side-by-side comparison, go through Multi-model prompts in
 
 ## Prompt type
 
-Pick one type. A request that names two takes the narrower: tool or agent over system prompt, system prompt over one-shot. When the request needs both a tool definition and an agent prompt, deliver the agent prompt first and the tool definition below it.
+Pick one type. A request that names two takes the narrower: tool or agent over system prompt, system prompt over one-shot, and the reply line states the reason for the narrower pick. When the request needs both a tool definition and an agent prompt, deliver the agent prompt first and the tool definition below it.
 
 | Type | When | Deliverable |
 |---|---|---|
@@ -108,7 +108,7 @@ Done when every item above has a stated answer and every assumption is recorded.
 
 ### Step 2: Resolve ambiguity
 
-When intent, audience, model, prompt type, modality, or a missing domain fact is unclear, present this block and wait:
+When intent, audience, model, prompt type, modality, a missing attachment, or a missing domain fact is unclear, present this block and wait:
 
 ```
 Intent: [intent type from the taxonomy, plus one sentence on what the prompt must achieve]
@@ -127,17 +127,24 @@ Confirm or correct any line above.
 
 Done when the user confirms or corrects, or the request had no ambiguity, or the run is automated and the assumptions line is written.
 
-An automated run has no user to answer, such as a script, a cron job, or a subagent. Take the first reasonable reading for a choice, record a missing fact as an assumption and write it into the prompt, state the assumptions on one line above the prompt, and continue. When every field is unambiguous, skip the block, state the model and type on one line, and build.
+An automated run has no user to answer, such as a script, a cron job, or a subagent. Take the reading the request's own words support most for a choice, record a missing fact as an assumption and write it into the prompt, state the assumptions on one line above the prompt, and continue. When every field is unambiguous, skip the block, state the model and type on one line, and build.
 
 ### Step 3: Build the prompt
 
 Pick the template for the type. One-shot and system prompts use the templates below. An agent prompt uses Agent system prompts in `BRANCHES.md`, and a tool definition follows Tool definitions there. A user turn follows the one-shot template with the role left in the system prompt. Fill every slot, including the compact style line. Apply the matching model file for placement, syntax, and model-specific behaviour. Apply the techniques the intent classes list. Add the modifiers the request needs, and add any anatomy element the template omits. Add the banned-list line when the user asks for exact style fidelity. Keep the prompt as long as its content earns: a simple task gets a short prompt, a complex one gets structure. Build the tool definition when the prompt names a tool the user has not defined. Order the reply line, the prompt, the tool definition, then any setting the target needs outside the prompt, such as a sampling value or a thinking switch.
 
-Done when every slot is filled, every element you selected appears in the prompt, and each selected modifier's framework is applied.
+Then apply the constraint rules the request reaches, each with its trace in the self-check line. A rule is reached when its trigger appears in the request or the draft. When the source is an attachment the builder never sees, put a label naming the attachment and its extraction instruction in the source slot.
+
+- **Grounding**: when the task depends on external data, name the source, require every figure to come from it, forbid invented precision, trace each figure back to that source, and report a field the source leaves empty as missing.
+- **Action truth**: when the model acts, such as by calling a tool, reading a file, or processing an attachment, require it to perform each action it claims rather than only describe it, match every action claim to a step that ran or a tool result that came back, and report a missing, empty, or failed result as such.
+- **Veracity**: add the veracity line of element 12 when the prompt makes factual claims or the model acts, so the target model runs the check before submitting.
+- **Vagueness review**: after the draft, replace every spot that leaves a decision to the target model with concrete guidance naming the structure, the count, the threshold, or the exclusion, and state a count the source may not meet as a cap, not exact. A generic filler such as "as appropriate" or "relevant details" is one such spot. Give the criteria the model applies, never the answer itself. Weak: summarise the key risks. Strong: list the three risks with the largest cost impact, one sentence each, with the figure that drives the rank.
+
+Done when every slot is filled, every element you selected appears in the prompt, each selected modifier's framework is applied, every reached constraint rule sits in the prompt, and the vagueness review returned nothing.
 
 ### Step 4: Check the prompt
 
-Run `GATE.md` on the prompt before delivery. Write the draft to a file named prompt.md in the folder you work from, then apply the checks with the agent's file and search tools. When the host has a POSIX shell, the commands read the same file as the equivalent route. Fix each failure in the prompt, then rerun only that check. The scan covers the prompt, the reply line, and the assumptions line, so run it on all three.
+Run `GATE.md` on the prompt before delivery. Write the draft to a file named prompt.md in your working folder, then apply the checks with the agent's file and search tools. Fix each failure in the prompt, then rerun only that check. The scan covers the prompt, the reply line, and the assumptions line, so run it on all three.
 
 Done when every applicable check passes.
 
@@ -187,7 +194,7 @@ Examples: technical-to-executive translation, legal-to-plain-English, client-fac
 
 **Tool use / Agentic**
 The prompt must get the model to select a tool or run an act-observe loop.
-Techniques: tool descriptions written as decision rules, explicit stopping conditions, a step limit, error handling, confirmation for irreversible actions.
+Techniques: tool descriptions written as decision rules, explicit stopping conditions, a step limit, error handling, confirmation for irreversible actions, an action-truth constraint.
 Examples: support triage, research agents, function-calling assistants, workflow bots.
 
 ---
@@ -227,7 +234,7 @@ What does this audience already know about the topic? What must be explained? Wh
 
 ## Prompt anatomy
 
-A complete prompt may contain up to eleven elements. Select the elements that add value for the intent type and audience. An element that adds length without adding precision stays out.
+A complete prompt may contain up to twelve elements. Select the elements that add value for the intent type and audience. An element that adds length without adding precision stays out.
 
 **Element 1: Role / Persona block**
 Establishes who the model is in this context. Use "You are..." framing. Be specific about expertise, perspective, and purpose. Required for most tasks. Skip only for the simplest extraction tasks.
@@ -236,7 +243,7 @@ Establishes who the model is in this context. Use "You are..." framing. Be speci
 Explains why the task matters and what the output will be used for. Keep it to one to three sentences.
 
 **Element 3: Audience direction**
-States who the output is for, their expertise level, their relationship to the output, what they care about, the prior context they bring, and the register.
+States the five dimensions of Audience profiling.
 
 **Element 4: Task instruction**
 The core directive, in clear imperative language, specific and unambiguous. This is the most important element. If only one element is present, it is this one.
@@ -262,6 +269,9 @@ The language the response must be written in. Default to the language of the req
 **Element 11: Style constraints**
 The writing rules the target model must follow. The `Style:` line carries them into every prose prompt. A tool definition carries none.
 
+**Element 12: Veracity check**
+A statement the model runs before submitting: every factual claim traces to a named source or tool result, every action claim matches a step that ran, and a missing, empty, or failed result is reported rather than filled with an estimate. Carry it in every prompt that makes factual claims or acts. A tool definition carries none.
+
 ### One-shot template
 
 ```
@@ -283,6 +293,7 @@ Constraints: [positive framing, each with its reason.]
 
 Respond in [language]. Begin directly with the output.
 Before submitting, verify: [self-check criteria].
+Veracity: every factual claim traces to a named source or tool result, every action claim matches a step that ran, and a gap is reported, not filled.
 ```
 
 ### System prompt template
@@ -296,6 +307,7 @@ Standing rules: [policy, constraints, refusals].
 Output format: [shape of every answer].
 Tone and register: [specify].
 Style: [compact line]
+Veracity: every factual claim traces to a named source or tool result, every action claim matches a step that ran, and a gap is reported, not filled.
 
 Respond in [language].
 ```

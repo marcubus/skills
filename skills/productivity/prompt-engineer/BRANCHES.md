@@ -51,7 +51,7 @@ Respond in [language]. Begin your response directly with the output.
 
 ## Tool and agent prompts
 
-Apply this when the target is not a single text response but a model that selects tools or runs in an act-observe loop. Two artefacts exist and are built differently: the tool definition, and the agent system prompt. When the agent prompt names a tool the user has not defined, deliver its definition below the prompt.
+Apply this when the target is not a single text response but a model that selects tools or runs in an act-observe loop. Two artefacts exist and are built differently: the tool definition, and the agent system prompt.
 
 ### Tool definitions
 
@@ -85,6 +85,7 @@ An agent system prompt governs a model that plans, calls tools, observes results
 - **Tool-use policy**: when to call a tool versus answer from knowledge. Prefer retrieval over memory for factual claims.
 - **Stopping conditions**: when to stop, the step limit, and when to ask the user instead of continuing.
 - **Error handling**: what to do when a tool fails, times out, or returns empty.
+- **Action truth**: apply the action-truth rule in Step 3 of `SKILL.md` to every claim the agent makes, and carry the veracity pass of element 12 in `SKILL.md` in the final answer.
 - **Output contract**: the shape of the final answer the user sees.
 - **Safety constraints**: the actions that need confirmation before they run.
 
@@ -101,6 +102,7 @@ Use [tool] when [trigger]. Skip it when [skip condition]. Answer from your own k
 If a tool fails or returns nothing useful, [fallback behaviour]. Ask the user before [irreversible action].
 
 Return your final answer as [structure, length, format]. For [prohibited action], refuse and name the policy.
+Veracity: every factual claim traces to a named source or tool result, every action claim matches a step that ran, and a missing, empty, or failed result is reported rather than filled with an estimate.
 Tone and register: [specify].
 Constraints: [positive framing, each with its reason.]
 Style: [compact line]

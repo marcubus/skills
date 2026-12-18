@@ -1,5 +1,20 @@
 # Prompt Engineer
 
+## Contents
+
+- What
+- Why Use It
+- How (Brief)
+- Install
+- Prompt Types
+- Model Detection
+- Workflow Summary
+- Intent Taxonomy
+- Prompt Anatomy
+- Files
+- Style Rules
+- Attribution
+
 ## What
 Writes, revises, or critiques a prompt for a target model: one-shot prompts, system prompts, tool definitions, agent prompts, or sets of variants. Also provides test plans and comparisons.
 
@@ -28,8 +43,8 @@ Or install the full set: `npx skills@latest add marcubus/skills`
 
 | Type | When | Deliverable |
 |---|---|---|
-| One-shot (default) | User wants a prompt to paste into chat | Model line, type, file, then prompt |
-| System prompt | User wants standing instructions | Model line, type, file, task in user turn note |
+| One-shot (default) | User wants a prompt to paste into chat | Model line and type, then prompt |
+| System prompt | User wants standing instructions | Model line and type, then prompt |
 | User turn | User wants one message in ongoing conversation | Prompt with context settled |
 | Tool or agent | User wants tool definition or agent system prompt | Agent prompt first, tool definition below |
 | Critique or variants | User wants review, test plan, improvement, options | Findings, test plan, or variants only |
@@ -66,7 +81,7 @@ Seven intent classes that select techniques:
 
 ## Prompt Anatomy
 
-Eleven elements selected for intent and audience:
+Twelve elements selected for intent and audience:
 
 1. Role / Persona block
 2. Context and motivation block
@@ -79,6 +94,7 @@ Eleven elements selected for intent and audience:
 9. Few-shot examples
 10. Output language
 11. Style constraints
+12. Veracity check
 
 ## Files
 
@@ -97,9 +113,9 @@ Eleven elements selected for intent and audience:
 
 - Simple words, short sentences, active voice
 - No em dashes, semicolons, rhetorical negation, triads
-- Compact line in every prose prompt: "simple words, short sentences, active voice"
+- Compact line in every prose prompt: "simple words, short sentences, active voice, no em dashes, no semicolons, no rhetorical negation, no triads"
 - Banned word list on request only
 
 ## Attribution
 
-Original concept by Marcubus. This implementation provides a structured prompt engineering system with intent-based technique selection and model-specific adaptations.
+Original concept by Marcubus.
