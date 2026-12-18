@@ -7,6 +7,19 @@ month and increments per release; tags are prefixed with `v`. `VERSION` holds
 the current release, and the release workflow refuses a tag that disagrees with
 it.
 
+## [2026.12.0]
+
+### Added
+
+- `prompt-engineer`: grounding, action-truth, veracity, and vagueness constraint rules in Step 3, with gate checks 20 to 23
+- `prompt-engineer`: regression eval runs for all three scenarios after the gate change
+- `reviews/prompt-engineer.md`: the skill-improvement gauntlet report
+
+### Changed
+
+- `prompt-engineer`: Step 3 constraint rules co-located and bound to its completion criterion
+- README `Try it` worked example refreshed with the grounded run
+
 ## [2026.11.4]
 
 ### Added
